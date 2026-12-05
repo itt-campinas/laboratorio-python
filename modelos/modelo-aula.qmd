@@ -1,0 +1,55 @@
+---
+title: "Título da aula"
+description: "Uma linha: o que o aluno vai praticar"
+engine: markdown
+---
+
+<!-- Modelo de aula. Copie para aulas/NN-tema.qmd e substitua os textos. -->
+
+## O conceito
+
+Explicação curta, em linguagem simples.
+
+```{pyodide}
+#| autorun: true
+# Exemplo que o aluno pode alterar e executar
+print("Olá!")
+```
+
+**Experimente:** sugestão de uma pequena alteração no exemplo.
+
+## Exercício 1: título curto
+
+Enunciado do exercício.
+
+```{pyodide}
+#| exercise: ex_nome1
+# Escreva seu código abaixo
+
+```
+
+::: {.hint exercise="ex_nome1"}
+Primeira dica: aponta a direção.
+:::
+
+::: {.hint exercise="ex_nome1"}
+Segunda dica: quase entrega o caminho.
+:::
+
+::: {.solution exercise="ex_nome1"}
+```python
+print("Olá!")
+```
+:::
+
+```{pyodide}
+#| exercise: ex_nome1
+#| check: true
+# envir_result: variáveis criadas pelo aluno; user_code: o texto do código do aluno
+feedback = None
+if "print" not in user_code:
+    feedback = {"correct": False, "message": "Use a função print para mostrar o resultado."}
+else:
+    feedback = {"correct": True, "message": "Isso mesmo!"}
+feedback
+```

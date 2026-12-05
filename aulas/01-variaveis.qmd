@@ -1,0 +1,151 @@
+---
+title: "Variáveis"
+description: "Criar variáveis, atribuir e atualizar valores"
+engine: markdown
+---
+
+::: {.callout-note}
+## Como usar esta página
+Os quadros de código são de verdade: você pode mudar o que está escrito e clicar em **Executar**.
+Se algo der errado, clique em **Recomeçar** para voltar ao código original.
+Na primeira vez, o Python leva alguns segundos para carregar.
+:::
+
+## O que é uma variável
+
+Uma **variável** é um nome que se refere a um valor. Para criar uma variável, usamos um
+**comando de atribuição**: o nome fica à esquerda do sinal `=` e o valor fica à direita.
+
+Execute o exemplo abaixo e veja o que aparece.
+
+```{pyodide}
+#| autorun: true
+mensagem = "E aí, tudo certo?"
+n = 17
+pi = 3.14159
+
+print(mensagem)
+print(n)
+print(pi)
+```
+
+::: {.callout-tip}
+## Leia em voz alta
+Diga "n **recebe** 17", e não "n é igual a 17". O sinal `=` do Python não é o igual da matemática:
+ele guarda um valor num nome.
+:::
+
+**Experimente:** troque o texto da `mensagem` por outro e execute de novo.
+
+## Variáveis mudam
+
+Uma variável pode receber um valor novo a qualquer momento, como o placar de um jogo.
+O valor antigo é substituído.
+
+```{pyodide}
+#| autorun: true
+dia = "quinta-feira"
+print(dia)
+dia = "sexta-feira"
+print(dia)
+dia = 21
+print(dia)
+```
+
+Repare que, na última atribuição, `dia` passou a guardar um número. Em Python isso é permitido.
+
+## Exercício 1: o placar
+
+O Brasil fez 2 gols no primeiro tempo. Crie uma variável chamada `placar` que guarde o número **2**.
+Depois, no segundo tempo, o time fez mais **1** gol: atualize `placar` para **3**.
+
+```{pyodide}
+#| exercise: ex_placar
+# Escreva seu código abaixo
+
+```
+
+::: {.hint exercise="ex_placar"}
+Para criar a variável, escreva o nome, o sinal `=` e o valor: `placar = 2`.
+:::
+
+::: {.hint exercise="ex_placar"}
+Para atualizar, basta atribuir de novo à mesma variável, numa linha abaixo: `placar = 3`.
+:::
+
+::: {.solution exercise="ex_placar"}
+```python
+placar = 2
+placar = 3
+```
+:::
+
+```{pyodide}
+#| exercise: ex_placar
+#| check: true
+feedback = None
+if "placar" not in envir_result:
+    feedback = {"correct": False, "message": "Não encontrei nenhuma variável chamada placar. Confira se o nome está escrito igualzinho, com letras minúsculas."}
+elif envir_result["placar"] == 2:
+    feedback = {"correct": False, "message": "Quase! placar ainda vale 2. Falta atualizar para o gol do segundo tempo."}
+elif envir_result["placar"] != 3:
+    feedback = {"correct": False, "message": f"No fim do seu programa, placar vale {envir_result['placar']!r}. O esperado era 3."}
+elif user_code.count("placar") < 2:
+    feedback = {"correct": False, "message": "placar vale 3, mas o exercício pede duas atribuições: primeiro 2, depois 3."}
+else:
+    feedback = {"correct": True, "message": "Isso mesmo! A variável começou com 2 e depois foi atualizada para 3."}
+feedback
+```
+
+## Exercício 2: a mesma ideia, com outros dados
+
+Você tinha **5** figurinhas e ganhou mais **4** de um amigo. Crie a variável `figurinhas` com o valor 5.
+Depois, atualize `figurinhas` usando a própria variável: `figurinhas = figurinhas + 4`.
+Por fim, mostre o valor com `print`.
+
+```{pyodide}
+#| exercise: ex_figurinhas
+figurinhas = ______
+figurinhas = ______
+print(figurinhas)
+```
+
+::: {.hint exercise="ex_figurinhas"}
+Substitua cada `______` por um valor. Na primeira linha vai o número inicial de figurinhas.
+:::
+
+::: {.hint exercise="ex_figurinhas"}
+Na segunda linha, o Python primeiro calcula o lado direito (`figurinhas + 4`) e só depois guarda o resultado em `figurinhas`.
+:::
+
+::: {.solution exercise="ex_figurinhas"}
+```python
+figurinhas = 5
+figurinhas = figurinhas + 4
+print(figurinhas)
+```
+:::
+
+```{pyodide}
+#| exercise: ex_figurinhas
+#| check: true
+feedback = None
+valor = envir_result.get("figurinhas")
+if valor is None:
+    feedback = {"correct": False, "message": "Não encontrei a variável figurinhas. Confira o nome."}
+elif valor == 4:
+    feedback = {"correct": False, "message": "figurinhas ficou com 4: parece que o valor inicial (5) se perdeu. Use figurinhas + 4 na segunda linha."}
+elif valor != 9:
+    feedback = {"correct": False, "message": f"No fim, figurinhas vale {valor!r}. Com 5 iniciais e 4 ganhas, o esperado era 9."}
+elif "figurinhas + 4" not in user_code.replace("figurinhas+4", "figurinhas + 4"):
+    feedback = {"correct": False, "message": "O resultado é 9, mas tente escrever a segunda linha usando a própria variável: figurinhas = figurinhas + 4."}
+else:
+    feedback = {"correct": True, "message": "Perfeito! Você atualizou a variável a partir do valor que ela já tinha. Esse truque aparece o tempo todo em programação."}
+feedback
+```
+
+---
+
+<small>Piloto do Instituto Tadao Takahashi (ITT). Conteúdo adaptado de *How to Think Like a Computer Scientist: Interactive Edition*
+(GNU Free Documentation License 1.3). Execução de Python no navegador com Quarto Live e Pyodide (licença MIT).
+Texto sem revisão pedagógica.</small>

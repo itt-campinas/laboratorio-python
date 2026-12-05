@@ -1,0 +1,34 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - aulas/*.qmd
+
+lang: pt-BR
+
+website:
+  title: "Laboratório de Python do ITT"
+  page-navigation: true
+  sidebar:
+    style: docked
+    search: true
+    contents:
+      - text: "Início"
+        href: index.qmd
+      - section: "Aulas"
+        contents: "aulas/*.qmd"
+  page-footer:
+    center: >
+      Instituto Tadao Takahashi (ITT). Execução de Python no navegador com
+      Quarto Live e Pyodide.
+
+format:
+  live-html:
+    theme: cosmo
+    toc: true
+    toc-title: "Nesta aula"
+
+live:
+  show-hints: true
+  show-solutions: true

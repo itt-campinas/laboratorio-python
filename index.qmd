@@ -1,0 +1,22 @@
+---
+title: "Laboratório de Python do ITT"
+subtitle: "Pratique programação direto no navegador, sem instalar nada"
+format: html
+listing:
+  contents: "aulas/*.qmd"
+  type: table
+  sort: "filename"
+  fields: [title, description]
+  field-display-names:
+    title: "Aula"
+    description: "O que você vai praticar"
+  sort-ui: false
+  filter-ui: false
+---
+
+Cada aula do laboratório traz explicações curtas, exemplos que você pode alterar e executar,
+e exercícios com correção automática e dicas.
+
+**Como usar:** escolha a aula da semana na lista abaixo ou no menu ao lado.
+Na primeira vez que abrir uma aula, o Python leva alguns segundos para carregar.
+Se travar num exercício, clique em **Ver dica**.
